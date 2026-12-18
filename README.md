@@ -68,7 +68,15 @@ document capture (ID + proof of address) and selfie/biometrics.
 
 ### iOS prerequisites (macOS only)
 
--   Xcode installed + command line tools
+-   Flutter 3.44 or later, with Swift Package Manager enabled (the default). If you turned it off:
+
+    ```bash
+    flutter config --enable-swift-package-manager
+    ```
+
+-   Xcode 26.0.1 or later + command line tools
+
+-   iOS deployment target 14.0 or later
 
 -   CocoaPods installed:
 
