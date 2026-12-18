@@ -9,26 +9,27 @@ It includes:
 ## Key concepts
 
 - **Flutter SDK version** – Flutter’s stable channel moves quickly. This repository validates against:
-  - **Minimum (older stable)**: Flutter 3.27.4
-  - **Recommended (project baseline)**: Flutter 3.29.3
-  - **Latest stable (tracked by CI)**: Flutter 3.38.5
+  - **Minimum**: Flutter 3.44.0 (required by `complycube` 1.1.0)
+  - **Recommended (project baseline)**: Flutter 3.47.8
+  - **Latest stable**: tracked by CI
 - **Build JDK (Android)** – the Java runtime used to **execute Gradle and the Android Gradle Plugin (AGP)**. AGP 8.x requires **Java 17+** to run.
 - **AGP / Gradle wrapper** – the Android toolchain versions used by this repo live in:
   - `android/settings.gradle` (AGP + Kotlin plugin)
   - `android/gradle/wrapper/gradle-wrapper.properties` (Gradle wrapper)
-- **iOS toolchain** – iOS builds require Xcode, CocoaPods and Ruby. CI records the detected versions on the macOS runner, but your local versions may differ.
+- **iOS toolchain** – iOS builds require Xcode 26.0.1 or later. The ComplyCube iOS SDK is installed through Swift Package Manager; CocoaPods is only needed for the NFC add-on. CI records the detected versions on the macOS runner, but your local versions may differ.
 
 ## Minimum vs. recommended (baseline)
 
 | Component | Minimum | Recommended | Notes |
 | --- | --- | --- | --- |
-| **Flutter SDK (stable)** | **3.27.4** | **3.29.3** | CI also tests **latest stable** (currently 3.38.5). |
+| **Flutter SDK (stable)** | **3.44.0** | **3.47.8** | CI also tests **latest stable**. |
 | **Android Build JDK (runs Gradle/AGP)** | **17** | **17** | AGP 8.x requires Java 17+ to run. |
 | **Gradle wrapper** | **8.9** | **8.9** | Use `android/gradlew` (never your system Gradle). |
 | **Android Gradle Plugin (AGP)** | **8.2.2** | **8.2.2** | Repo baseline. |
 | **Kotlin plugin** | **1.9.24** | **1.9.24** | Repo baseline. |
 | **Android SDK – compileSdk / targetSdk** | **(resolved by Flutter)** | **35 (current)** | CI records the *resolved* values for each Flutter version. |
-| **iOS deployment target** | **13.0** | **13.0** | Podfile sets `platform :ios, '13.0'`. |
+| **Xcode** | **26.0.1** | **latest 26.x** | Required by the ComplyCube iOS SDK 2.2.3. |
+| **iOS deployment target** | **14.0** | **14.0** | Podfile sets `platform :ios, '14.0'`. |
 | **CocoaPods** | **1.16.x** | **1.16.x** | `pod install` required before iOS build. |
 
 ---
